@@ -41,6 +41,17 @@ import os
 import requests
 from pathlib import Path
 from bs4 import BeautifulSoup
+from dotenv import load_dotenv
+
+# Load environment variables from root .env
+load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '.env'))
+
+# Also load from Streamlit Cloud secrets if available
+try:
+    if hasattr(st, 'secrets') and 'GEMINI_API_KEY' in st.secrets:
+        os.environ['GEMINI_API_KEY'] = st.secrets['GEMINI_API_KEY']
+except Exception:
+    pass
 
 # Add project root to sys.path so package imports like DAY_2.knowledge_base work
 current_dir = os.path.dirname(os.path.abspath(__file__))
@@ -119,7 +130,7 @@ def main():
             st.session_state.kb = KnowledgeBase("gdg_knowledge_v2")
 
             # Load GDG guidelines from file
-            guidelines_path = os.path.join(project_root, 'DAY_2', 'data', 'gdg_guidelines.txt')
+            guidelines_path = os.path.join(project_root, 'day2', 'gdg_guidelines.txt')
             if os.path.exists(guidelines_path):
                 with open(guidelines_path, 'r', encoding='utf-8') as f:
                     guidelines_data = f.read()
@@ -205,7 +216,7 @@ def main():
                             st.session_state.kb = KnowledgeBase("gdg_knowledge_v2")
 
                             # Load GDG guidelines from file
-                            guidelines_path = os.path.join(project_root, 'DAY_2', 'data', 'gdg_guidelines.txt')
+                            guidelines_path = os.path.join(project_root, 'day2', 'gdg_guidelines.txt')
                             if os.path.exists(guidelines_path):
                                 with open(guidelines_path, 'r', encoding='utf-8') as f:
                                     guidelines_data = f.read()

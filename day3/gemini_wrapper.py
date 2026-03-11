@@ -59,10 +59,7 @@ class GeminiWrapper:
         Raises:
             ValueError: If no API key is provided or found in environment
         """
-        # Get API key
-        # FILL IN: Replace ___ so it uses api_key if given, otherwise reads GEMINI_API_KEY from environment
-        self.api_key = api_key if api_key else "AIzaSyDf-9mcrj6IcydywBNbWVnEnB0lKVaqmHM"
-        # HINT: use "or"  ->  self.api_key = api_key or os.getenv('GEMINI_API_KEY')
+        # Get API key from parameter or environment variable
         self.api_key = api_key or os.getenv('GEMINI_API_KEY')
         # FILL IN: Replace ___ with the condition that checks the key is missing
         if not self.api_key:

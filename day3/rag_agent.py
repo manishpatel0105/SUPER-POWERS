@@ -56,6 +56,8 @@ What you'll learn:
 import sys
 import os
 
+from sympy import li
+
 current_dir = os.path.dirname(os.path.abspath(__file__))
 parent_dir = os.path.dirname(current_dir)
 sys.path.insert(0, os.path.join(parent_dir, 'day 2'))
@@ -106,9 +108,6 @@ class RAGAgent:
         print("Initializing RAG Agent...\n")
 
         # Initialize Gemini with RAG-optimized settings
-        # FILL IN: Replace ___ with gemini_api_key
-        gemini_api_key = "AIzaSyDf-9mcrj6IcydywBNbWVnEnB0lKVaqmHM"
-        # HINT: self.llm = GeminiWrapper(api_key=gemini_api_key, model_name="gemini-2.5-flash", temperature=temperature)
         self.llm = GeminiWrapper(
             api_key=gemini_api_key,
             model_name="gemini-2.5-flash",
@@ -277,10 +276,6 @@ Your answer:"""
         if verbose:
             print("Step 1/3: Retrieving relevant context...")
 
-        # FILL IN: Replace ___ to call retrieve_context with the right arguments
-        user_question = query
-        context = retrieve_context(user_question, kb)
-        # HINT: self.retrieve_context(query, top_k=top_k)
         context_chunks = self.retrieve_context(query, top_k=top_k)
 
         if context_chunks:
@@ -298,9 +293,6 @@ Your answer:"""
         if verbose:
             print("\nStep 2/3: Building prompt with context...")
 
-        # FILL IN: Replace ___ to call build_prompt_with_context
-        prompt = self.build_prompt_with_context(user_question, context)
-        # HINT: self.build_prompt_with_context(query, context_chunks)
         prompt = self.build_prompt_with_context(query, context_chunks)
 
         if verbose:
@@ -310,9 +302,6 @@ Your answer:"""
         if verbose:
             print("\nStep 3/3: Generating answer with Gemini...")
 
-        # FILL IN: Replace ___ to generate an answer using the LLM
-        answer = llm.generate(prompt)
-        # HINT: self.llm.generate(prompt)
         answer = self.llm.generate(prompt)
 
         if verbose:
@@ -320,10 +309,8 @@ Your answer:"""
             print(f"{'='*70}\n")
 
         # Compile complete result
-        # FILL IN: Replace the ___ values below
         print("Prompt:", prompt)
         print("Answer:", answer)
-        # HINT: 'query'=query, 'answer'=answer
         result = {
             'query': query,
             'answer': answer,
